@@ -1,0 +1,32 @@
+-- LocalScript (StarterPlayerScripts)
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local mouse = player:GetMouse()
+local runService = game:GetService("RunService")
+
+local TELEPORT_OFFSET = Vector3.new(0, 3, 0) -- raise so player doesn't get stuck in ground
+
+local function teleportTo(position)
+    local character = player.Character
+    if not character then return end
+    local hrp = character:FindFirstChild("HumanoidRootPart") or character:FindFirstChild("Torso")
+    if not hrp then return end
+    -- set CFrame smoothly or instantly
+    hrp.CFrame = CFrame.new(position + TELEPORT_OFFSET)
+end
+
+-- Teleport on left click to mouse.Hit position (ignores clicks on UI)
+mouse.Button1Down:Connect(function()
+    local target = mouse.Hit and mouse.Hit.Position
+    if target then
+        teleportTo(target)
+    end
+end)
+
+-- Optional: teleport to a selected part by clicking it
+mouse.Button1Down:Connect(function()
+    local instance = mouse.Target
+    if instance and instance:IsA("BasePart") then
+        teleportTo(instance.Position)
+    end
+end)
